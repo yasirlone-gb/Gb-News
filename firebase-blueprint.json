@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile representation in GB NEWS",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "password": { "type": "string" },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "user", "guest"] },
+        "isSuspended": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "emailNotificationsEnabled": { "type": "boolean" }
+      },
+      "required": ["id", "name", "email", "password", "role", "isSuspended", "createdAt"]
+    },
+    "NewsPost": {
+      "title": "NewsPost",
+      "description": "News article post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "image": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "videoUrl": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorEmail": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "category": { "type": "string" },
+        "district": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "views": { "type": "number" }
+      },
+      "required": ["id", "title", "content", "authorId", "authorName", "authorEmail", "status", "category", "district", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comment on a news article",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorEmail": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] }
+      },
+      "required": ["id", "postId", "authorId", "authorName", "authorEmail", "content", "createdAt", "status"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Log of admin or user activities",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "userName", "userEmail", "action", "details", "createdAt"]
+    },
+    "SimulatedEmail": {
+      "title": "SimulatedEmail",
+      "description": "Simulated email notification record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "to": { "type": "string" },
+        "subject": { "type": "string" },
+        "body": { "type": "string" },
+        "sentAt": { "type": "string" }
+      },
+      "required": ["id", "to", "subject", "body", "sentAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "App users"
+    },
+    "/news_posts/{postId}": {
+      "schema": "NewsPost",
+      "description": "Published and pending news articles"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Post comments"
+    },
+    "/activity_logs/{logId}": {
+      "schema": "ActivityLog",
+      "description": "Admin activity logs"
+    },
+    "/simulated_emails/{emailId}": {
+      "schema": "SimulatedEmail",
+      "description": "Simulated outgoing email records"
+    }
+  }
+}

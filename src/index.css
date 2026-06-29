@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-urdu: "Noto Naskh Arabic", "Noto Nastaliq Urdu", serif;
+}
+
+/* Base style tweaks for professional finish */
+body {
+  font-family: var(--font-sans);
+  background-color: #f8fafc; /* slate-50 */
+  color: #0f172a; /* slate-900 */
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display), var(--font-sans);
+}
+
+/* Urdu Language Mode Typography Overrides */
+html[dir="rtl"], .urdu-mode {
+  font-family: var(--font-urdu), ui-sans-serif, system-ui, sans-serif !important;
+}
+
+html[dir="rtl"] h1, 
+html[dir="rtl"] h2, 
+html[dir="rtl"] h3, 
+html[dir="rtl"] h4,
+html[dir="rtl"] .font-display,
+.urdu-mode h1,
+.urdu-mode h2,
+.urdu-mode h3,
+.urdu-mode h4,
+.urdu-mode .font-display {
+  font-family: var(--font-urdu), serif !important;
+  line-height: 1.8 !important;
+}
+
+/* Adjust line height for Arabic/Urdu script readability */
+html[dir="rtl"] p,
+html[dir="rtl"] span,
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] button,
+.urdu-mode p,
+.urdu-mode span,
+.urdu-mode input,
+.urdu-mode textarea,
+.urdu-mode button {
+  line-height: 1.7 !important;
+}
+

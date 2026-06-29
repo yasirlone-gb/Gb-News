@@ -1,0 +1,6 @@
+{
+  "name": "GB News",
+  "description": "A premium digital news platform for Gilgit-Baltistan providing accurate, real-time, district-wise news coverage, an AI chatbot, and user-generated news submissions with multi-level administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

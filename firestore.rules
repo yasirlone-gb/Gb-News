@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Settings configuration documents
+    match /settings/{document} {
+      allow read: if true;
+      allow write: if request.auth != null && (
+        request.auth.uid == 'super_admin_yasir' || 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'super_admin'
+      );
+    }
+
+    match /users/{document} {
+      allow read, write: if true;
+    }
+    match /news_posts/{document} {
+      allow read, write: if true;
+    }
+    match /comments/{document} {
+      allow read, write: if true;
+    }
+    match /activity_logs/{document} {
+      allow read, write: if true;
+    }
+    match /simulated_emails/{document} {
+      allow read, write: if true;
+    }
+  }
+}
